@@ -1,0 +1,60 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Panel
+        width="auto"
+        class="sapUiResponsiveMargin"
+        expandable="true"
+        expanded="true"
+    >
+        <headerToolbar>
+            <OverflowToolbar>
+                <Title text="{i18n>Product}" />
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>AddProduct}"
+                    press="onPressAddProduct"
+                />
+            </OverflowToolbar>
+        </headerToolbar>
+        <content>
+            <Table
+                id="productTable"
+                mode="Delete"
+                inset="false"
+                items="{/Products}"
+                delete="onDeleteProduct"
+            >
+                <columns>
+                    <Column>
+                        <Text text="{i18n>label.ProductId}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>label.Name}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>label.Category}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>label.Price}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>label.Stock}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <Text text="{productId}" />
+                            <Text text="{name}" />
+                            <Text text="{category}" />
+                            <Text text="{price}" />
+                            <Text text="{stock}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Panel>
+</core:FragmentDefinition>

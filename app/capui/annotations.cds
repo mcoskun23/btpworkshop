@@ -1,0 +1,1 @@
+using capworkshopService as service from '../../srv/service';

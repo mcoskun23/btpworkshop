@@ -1,0 +1,21 @@
+<mvc:View
+    controllerName="btp.workshop.capui.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <core:Fragment
+            fragmentName="btp.workshop.capui.view.fragment.product.Panel"
+            type="XML"
+        />
+
+        <core:Fragment
+            fragmentName="btp.workshop.capui.view.fragment.order.Panel"
+            type="XML"
+        />
+    </Page>
+</mvc:View>

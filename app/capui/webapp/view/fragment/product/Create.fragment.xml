@@ -1,0 +1,67 @@
+<core:FragmentDefinition
+    xmlns:odata="sap.ui.comp.odata"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="createProduct"
+        escapeHandler=".onCloseDialog"
+        title="{i18n>AddOrder}"
+        contentHeight="50%"
+        contentWidth="50%"
+    >
+        <content>
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3"
+                labelSpanL="3"
+                labelSpanM="3"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="4"
+                emptySpanL="4"
+                emptySpanM="4"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <Label text="{i18n>label.Name}" />
+                    <Input value="{model>/name}" />
+
+                    <Label text="{i18n>label.Category}" />
+                    <Input value="{model>/category}" />
+
+                    <Label text="{i18n>label.Price}" />
+                    <Input
+                        value="{model>/price}"
+                        type="Number"
+                    />
+                    <Label text="{i18n>label.Stock}" />
+                    <Input
+                        value="{model>/stock}"
+                        type="Number"
+                    />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>button.Save}"
+                    press="onSaveProduct"
+                />
+                <Button
+                    text="{i18n>button.Close}"
+                    press="onCloseDialog"
+                />
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

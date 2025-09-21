@@ -1,0 +1,76 @@
+<core:FragmentDefinition
+    xmlns:odata="sap.ui.comp.odata"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="createOrder"
+        escapeHandler=".onCloseDialog"
+        title="{i18n>button.AddOrder}"
+        contentHeight="50%"
+        contentWidth="50%"
+    >
+        <content>
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3"
+                labelSpanL="3"
+                labelSpanM="3"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="4"
+                emptySpanL="4"
+                emptySpanM="4"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <Label text="{i18n>label.Quantity}" />
+                    <Input
+                        value="{model>/quantity}"
+                        type="Number"
+                    />
+                    <Label text="{i18n>label.Total}" />
+                    <Input
+                        value="{model>/total}"
+                        type="Number"
+                    />
+
+                    <Label text="{i18n>label.Products}" />
+                    <Select
+                        items="{/Products}"
+                        selectedKey="{model>/product}"
+                        showSecondaryValues="true"
+                    >
+                        <items>
+                            <core:ListItem
+                                text="{name} - {category} - {stock}"
+                                additionalText="{price}"
+                                key="{ID}"
+                            />
+                        </items>
+                    </Select>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>button.Save}"
+                    press="onSaveOrder"
+                />
+                <Button
+                    text="{i18n>button.Close}"
+                    press="onCloseDialog"
+                />
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>
